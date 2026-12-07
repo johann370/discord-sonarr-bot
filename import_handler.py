@@ -91,7 +91,8 @@ async def reject_request(download_id, instance_name, session):
 
 def setup_session_info(instance_name):
     url_var, key_var = INSTANCES[instance_name]
-    url = os.environ[url_var]
+    base_url = os.environ[url_var].rstrip('/').removesuffix('/api/v3')
+    url = f'{base_url}/api/v3'
     sonarr_api_key = os.environ[key_var]
     headers = {'X-Api-Key': sonarr_api_key}
 
